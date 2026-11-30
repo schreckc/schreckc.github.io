@@ -29,7 +29,7 @@
      showgrid="false"
      inkscape:zoom="0.50000001"
      inkscape:cx="2689.9999"
-     inkscape:cy="6058.9998"
+     inkscape:cy="6218.9998"
      inkscape:window-width="1870"
      inkscape:window-height="1011"
      inkscape:window-x="0"
@@ -1709,7 +1709,7 @@
        id="text9415"><tspan
          x="373.68924"
          y="1035.0463"
-         id="tspan11064">Rayon</tspan></text>
+         id="tspan12268">Rayon</tspan></text>
     <path
        style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18285;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path9417"
@@ -5859,9 +5859,9 @@
        x="731.38269"
        y="-1871.6221"
        transform="scale(1,-1)"
-       inkscape:export-filename="7_2_cylindre.png"
-       inkscape:export-xdpi="96"
-       inkscape:export-ydpi="96" />
+       inkscape:export-filename="7_4_cylindre.png"
+       inkscape:export-xdpi="150"
+       inkscape:export-ydpi="150" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:10.5833px;line-height:1.25;font-family:sans-serif;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
