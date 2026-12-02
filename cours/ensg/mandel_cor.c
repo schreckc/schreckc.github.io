@@ -9,8 +9,8 @@ using namespace std;
 
 // ----------------------------------------------------------
 
-#define W 1800
-#define H 800
+#define W 230
+#define H 100
 #define MAX_ITER 2048
 
 // ----------------------------------------------------------
@@ -78,7 +78,7 @@ int main()
 
   auto start_tm = std::chrono::system_clock::now();
 
-  int nth = 10;
+  int nth = 24;
   std::vector<thread> vth;
   int h = H/nth;
   
@@ -90,17 +90,17 @@ int main()
     th.join();
   }
 
-  /* for (int j = 0; j < H ; j ++) { */
-  /*   for (int i = 0; i < W ; i ++) { */
-  /*     vals[i+j*W] = computeStuff( i,j ); */
-  /*   } */
-  /* } */
+   /* for (int j = 0; j < H ; j ++) { *\/ */
+   /*   for (int i = 0; i < W ; i ++) { *\/ */
+   /*     vals[i+j*W] = computeStuff( i,j );  */
+   /*   }  */
+   /* }  */
 
 
   
   auto end_tm = std::chrono::system_clock::now();
 
-  //  display( vals );
+    display( vals );
 
   auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(end_tm - start_tm).count();
   cerr << "CPU timing: " << elapsed << " us" << endl;
