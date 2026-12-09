@@ -47,9 +47,6 @@ int main()
 
   cerr <<"Result thread: "<< result << endl;
 
-  // 1 1 2 6 24 120 720 5040 40320 1278945280 -2102132736 1 1 120 1278945280 2004310016
-
-  // Ex1: create two threads, use both to compute factorial(tbl[]) => result[]
   // result[i] = factorial(tbl[i])
   
   return 0;
