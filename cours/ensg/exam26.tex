@@ -7,6 +7,8 @@
 \usepackage{lmodern}
 \usepackage{url}
 
+\usepackage{listings}
+
 \usepackage[a4paper, left=2cm,
             right=2cm,
             top=1cm,
@@ -22,41 +24,248 @@
 
 
 \maketitle
-%\vspace{-0.8cm}
+\vspace{-0.8cm}
 
-%\begin{figure}[h]
-%  \centering
-%  \includegraphics[width=0.7\linewidth]{pentagons}
-%  \caption{}
-%  \label{pentagons}
-%\end{figure}
-%\vspace{-0.5cm}
+\begin{figure}[h]
+  \centering
+  \hfill
+  \includegraphics[width=0.25\linewidth]{cube}
+  \hfill
+  \includegraphics[width=0.25\linewidth]{circles}
+  \hfill
+  \includegraphics[width=0.25\linewidth]{damier}
+  \hfill
+  \caption{}
+  \label{cube}
+\end{figure}
+\vspace{0.5cm}
 
-\noindent\textbf{Instructions:} Les documents et téléphones ne sont pas autorisés. Tous les exercices sont basés sur le code en annexe.
+\subsection*{Instructions} Les documents et téléphones ne sont pas autorisés. Tous les exercices sont basés sur le code en annexe. Ce code affiche un cube au centre de l'écran qui tourne sur lui-même (Fig. \ref{cube} gauche).
 
-\section*{Petits fragment shaders}
+\subsection*{Question de cours}
 
+Que fait le rasterizer dans le pipeline de rendu classique?
 
-\begin{enumerate}
-\item Cr\'eer un pentagone centr\'e en z\'ero dans le plan \texttt{(xy)} \`a l'aide de 5 triangles (Figure \ref{penta} gauche).
-\item \'Evider l'int\'erieur du petagone \`a l'aide de la commande \texttt{discard} et des coordon\'ees \texttt{uv} (Figure \ref{penta} droite).
-\item Faire tourner le pentagone sur lui-m\^eme dans autour de l'axe \texttt{z}.
-\end{enumerate}
-
-\section*{Satellites}
-
-\begin{enumerate}
-\item Cr\'eer un cercle de \texttt{n} pentagones tournant autour du centre de la sc\`ene  dans le plan \texttt{(xy)} (Figure \ref{orbite}).
-\item Faire \'egalement tourner les pentagones sur eux m\^emes.
-\item Autour de chacuns des ces pentagons, créer un cercle de \texttt{m} nouveaux pentagones plus petits, de facon \`a ce qu'ils soient entrelacés avec les premiers (voir Figure \ref{pentagons}) et les faire tourner autour.
-\end{enumerate}
-
-\section*{Cube et lumière}
+\subsection*{Exercice 1: Petits fragment shaders}
 
 \begin{enumerate}
-\item Dans un nouveau projet, modifier les coordon\'ees \texttt{uv} et le fragment shader de façon à ce que l'un des triangles du pentagon ne conserve que ses deux bords int\'erieurs (voir Figure \ref{pentacman}).
+\item Écrire un fragment shader qui dessine trois cercles concentriques sur chaque face du cube (voir \ref{cube} centre).
+\item Écrire un fragment shader qui dessine un damier sur les faces du cube (voir \ref{cube} droite). On pourra utiliser la fonction \texttt{mod(x, 2)} qui calule \texttt{x modulo 2}.
 \end{enumerate}
 
+\subsection*{Exercice 2: Satellites}
+
+\begin{enumerate}
+\item Modifier le code Javascript (réécrire la partie indiquée dans le code de l'annexe) pour créer un cercle uniforme de \texttt{n} cubes autour du cube centre dans le plan \texttt{(xy)}...
+\item ...et pour les faire tourner autour du centre.
+\item Autour de chacuns des ces cubes, créer un cercle de \texttt{m} nouveaux cube plus petits dans le plan \texttt{(xz)} et les faire tourner autour (Figure \ref{orbite} gauche).
+\end{enumerate}
+
+\subsection*{Exercice 3: Cube et lumière}
+
+  Dans cette exercice nous allons calculer l'éclairage d'un point lumineux sur le cube (Figure \ref{orbite} droite).
+\begin{enumerate}
+\item Dans un premier temps, il y a besoin de créer un attibut \texttt{normal} qui donne le vecteur normal (orthogonal à la face correspondante) pour chaque vertex du cube. Dans le javascript écrire le tableau contenant les normales correspondantes aux deux premières faces du cube et le code pour écrire cet attribut dans la mémoire du GPU.
+\item L'attribut \texttt{normal} doit suivre la même rotation que le cube puis être envoyé vers le fragment shader. Modifier le vertex shader en annexe pour faire cela.
+\item Considérant le point \texttt{posl} comme un point qui émet de la lumière, écrire le fragment shader qui utilise les normales pour calculer l'éclairage du cube. Pour rappel, la couleur doit être modifiée par $cos(\theta)$ où $\theta$ est l'angle formé par la normale et la direction vers la lumière.
+\end{enumerate}
+
+\begin{figure}[h]
+  \centering
+  \hfill
+  \includegraphics[width=0.25\linewidth]{cube_orbite}
+  \hfill
+  \includegraphics[width=0.25\linewidth]{cube_light}
+  \hfill
+  \caption{}
+  \label{orbite}
+\end{figure}
+
+
+\newpage
+
+\subsection*{Annexe: Rappel mathématique}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\linewidth]{maths}
+  \caption{}
+  \label{maths}
+\end{figure}
+
+\subsection*{Annexe: Code}
+
+\subsubsection*{Vertex Shader}
+\begin{lstlisting}
+ attribute vec4 a_position;
+ attribute vec4 a_color;
+ attribute vec2 a_uv;
+
+ uniform float u_ratio;
+ uniform mat4 transfo;
+ 
+ varying vec4 fragColor;
+
+ void main() {    
+    gl_Position = transfo*a_position;
+    gl_Position.y *= u_ratio;
+
+    fragColor = a_color;
+ }
+\end{lstlisting}
+
+
+
+
+
+\subsubsection*{Fragment Shader}
+\begin{lstlisting}
+ varying vec4 fragColor;
+
+ vec3 posl = vec3(0.4, 0.2, -0.2); // position lumiere, utilisee dans exo3
+ 
+ void main() { 
+    gl_FragColor = fragColor;
+ }
+\end{lstlisting}
+
+
+\subsubsection*{Javascript}
+\begin{lstlisting}
+function multiplyM4(m1, m2);
+
+function rotx(angle); // angles en radians
+function roty(angle);
+function rotz(angle);
+function scale(s1, s2, s3);
+function translate(t1, t2, t3);
+function transpose(m);
+
+function createShader(gl, type, source);
+function createProgram(gl, vertexShader, fragmentShader);
+
+function main() {
+
+  /** Initialization ***/
+  ... // compilation des shaders et creation du context openGL
+  /*****/
+
+  /** Positions */
+  var positionAttributeLocation = gl.getAttribLocation(program, "a_position");
+  var positionBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+  var positions = [
+    [-1, -1, -1], 
+    [1, -1, -1], 
+    [-1, 1, -1],
+    [-1, 1, -1],
+    [1, -1, -1],
+    [1, 1, -1],
+
+    [-1, -1, 1], 
+    [1, -1, 1], 
+    [-1, 1, 1],
+    [-1, 1, 1],
+    [1, -1, 1],
+    [1, 1, 1],
+
+    ... // + autres faces
+  ];
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions.flat()), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(positionAttributeLocation);
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+  var size = 3; 
+  var type = gl.FLOAT; 
+  var normalize = false;
+  var stride = 0; 
+  var offset = 0;
+  gl.vertexAttribPointer(positionAttributeLocation, size, type, normalize, stride, offset);
+
+  /** Colors */
+  var colorAttributeLocation = gl.getAttribLocation(program, "a_color");
+  var colorBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+  var colors = [
+    [0.2, 0.2, 0.8, 1], [0.2, 0.2, 0.8, 1], [0.2, 0.2, 0.8, 1],
+    [0.2, 0.2, 0.8, 1], [0.2, 0.2, 0.8, 1], [0.2, 0.2, 0.8, 1],
+
+    [0.9, 0.2, 0.8, 1], [0.9, 0.2, 0.8, 1], [0.9, 0.2, 0.8, 1],
+    [0.9, 0.2, 0.8, 1], [0.9, 0.2, 0.8, 1], [0.9, 0.2, 0.8, 1],
+
+    ... // + autres faces
+  ];
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors.flat()), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(colorAttributeLocation);
+  gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+  var size = 4; 
+  var type = gl.FLOAT; 
+  var normalize = false; 
+  var stride = 0; 
+  var offset = 0; 
+  gl.vertexAttribPointer(colorAttributeLocation, size, type, normalize, stride, offset);
+        
+   /*** UVs ***/
+  var uvAttributeLocation = gl.getAttribLocation(program, "a_uv");
+  var uvBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+  var uvs = [
+    [-1, -1], [1, -1], [-1, 1],
+    [-1, 1], [1, -1], [1, 1],
+
+    [-1, -1], [1, -1], [-1, 1],
+    [-1, 1], [1, -1], [1, 1],
+
+    ... // + autres faces
+  ];
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs.flat()), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(uvAttributeLocation);
+  gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+  var size = 2;
+  var type = gl.FLOAT; 
+  var normalize = false; 
+  var stride = 0; 
+  var offset = 0;
+  gl.vertexAttribPointer(uvAttributeLocation, size, type, normalize, stride, offset);
+
+ 
+  var ratioLocation = gl.getUniformLocation(program, "u_ratio");        
+  gl.uniform1f(ratioLocation, gl.canvas.width / gl.canvas.height);
+
+  var transfoLocation = gl.getUniformLocation(program, "transfo");
+
+  var primitiveType = gl.TRIANGLES;
+  var offset = 0;
+  var count = 36;
+  
+  var then = 0;
+  var t = 0;
+
+  /**** CODE A MODIFIER POUR L'EXO 2 ******/
+  
+  var transfo = scale(0.5, 0.5, 0.5);
+  transfo = multiplyM4(rotz(1.0), transfo);
+  var r = roty(0.02);
+  
+  requestAnimationFrame(drawScene);
+
+  function drawScene(now) {
+    if (now - then > 33) {    
+      transfo = multiplyM4(r, transfo);
+      gl.uniformMatrix4fv(transfoLocation, false, transpose(transfo));
+      gl.drawArrays(primitiveType, offset, count);
+      then = now;
+    }
+    if (t < 5000) { 
+      ++t;
+      requestAnimationFrame(drawScene);
+    }
+  }
+  /****  ******/
+}
+
+main();
+  
+\end{lstlisting}
 
 \end{document}
 
