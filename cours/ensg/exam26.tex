@@ -40,20 +40,20 @@
 \end{figure}
 \vspace{0.5cm}
 
-\subsection*{Instructions} Les documents et téléphones ne sont pas autorisés. Tous les exercices sont basés sur le code en annexe. Ce code affiche un cube au centre de l'écran qui tourne sur lui-même (Fig. \ref{cube} gauche).
+\subsection*{Instructions} Les documents et téléphones ne sont pas autorisés. Tous les exercices sont basés sur le code en annexe. Ce code affiche un cube au centre de l'écran qui tourne sur lui-même (Figure \ref{cube} gauche).
 
 \subsection*{Question de cours}
 
 Que fait le rasterizer dans le pipeline de rendu classique?
 
-\subsection*{Exercice 1: Petits fragment shaders}
+\subsection*{Exercice 1 : Fragment shaders}
 
 \begin{enumerate}
-\item Écrire un fragment shader qui dessine trois cercles concentriques sur chaque face du cube (voir \ref{cube} centre).
-\item Écrire un fragment shader qui dessine un damier sur les faces du cube (voir \ref{cube} droite). On pourra utiliser la fonction \texttt{mod(x, 2)} qui calule \texttt{x modulo 2}.
+\item Écrire un fragment shader qui dessine trois cercles concentriques sur chaque face du cube (voir Figure \ref{cube} centre).
+\item Écrire un fragment shader qui dessine un damier sur les faces du cube (voir  Figure \ref{cube} droite). On pourra utiliser la fonction \texttt{mod(x, 2)} qui calule \texttt{x modulo 2}.
 \end{enumerate}
 
-\subsection*{Exercice 2: Satellites}
+\subsection*{Exercice 2 : Satellites}
 
 \begin{enumerate}
 \item Modifier le code Javascript (réécrire la partie indiquée dans le code de l'annexe) pour créer un cercle uniforme de \texttt{n} cubes autour du cube centre dans le plan \texttt{(xy)}...
@@ -61,7 +61,7 @@ Que fait le rasterizer dans le pipeline de rendu classique?
 \item Autour de chacuns des ces cubes, créer un cercle de \texttt{m} nouveaux cube plus petits dans le plan \texttt{(xz)} et les faire tourner autour (Figure \ref{orbite} gauche).
 \end{enumerate}
 
-\subsection*{Exercice 3: Cube et lumière}
+\subsection*{Exercice 3 : Cube et lumière}
 
   Dans cette exercice nous allons calculer l'éclairage d'un point lumineux sur le cube (Figure \ref{orbite} droite).
 \begin{enumerate}
@@ -84,7 +84,7 @@ Que fait le rasterizer dans le pipeline de rendu classique?
 
 \newpage
 
-\subsection*{Annexe: Rappel mathématique}
+\subsection*{Annexe : Rappels mathématiques}
 
 \begin{figure}[h]
   \centering
@@ -93,7 +93,7 @@ Que fait le rasterizer dans le pipeline de rendu classique?
   \label{maths}
 \end{figure}
 
-\subsection*{Annexe: Code}
+\subsection*{Annexe : Code}
 
 \subsubsection*{Vertex Shader}
 \begin{lstlisting}
@@ -113,9 +113,6 @@ Que fait le rasterizer dans le pipeline de rendu classique?
     fragColor = a_color;
  }
 \end{lstlisting}
-
-
-
 
 
 \subsubsection*{Fragment Shader}
